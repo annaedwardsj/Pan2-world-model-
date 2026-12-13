@@ -27,17 +27,11 @@ Unlike a standard text-to-video generator that aims for pretty visuals, a world 
 | Step | What it does |
 |---|---|
 | **1. Hardware check** | Checks the assigned GPU, system RAM and free disk space (`nvidia-smi`, `psutil`, `shutil`). |
-
 | **2. Dependencies** | Installs Hugging Face `diffusers` (from GitHub), `transformers`, `accelerate`, `huggingface_hub`, IFM's `pan2-guardrail` safety package and `imageio` / `imageio-ffmpeg`. |
-
 | **3. Model loading** | Loads `IFM/PAN2` in bfloat16 with `ModularPipeline`. Automatic GPU/CPU offloading (`ComponentsManager`) is the main path, with direct CUDA loading as a fallback. |
-
 | **4. Prompt rewriter** | Pulls IFM's prompt-rewriting instructions and uses Colab's built-in `google.colab.ai` model to turn a plain-English idea into a structured, time-stamped scene and action description. |
-
 | **Optional: photo upload** | Upload a starting image (`START_IMAGE`) for image-to-video simulation instead of text-only. |
-
 | **5. Simulation** | Generates an `.mp4` clip (24 FPS, up to 20 seconds, `4n + 1` frames) and saves a matching `.json` file with the original idea, the structured caption, the duration and the step count. |
-
 | **6. Save to Drive** | Mounts Google Drive and copies the `.mp4` and `.json` files to `MyDrive/PAN2_videos` before you disconnect. |
 
 ## The two-part architecture behind PAN 2
@@ -71,6 +65,11 @@ Measured on a Colab **A100 80 GB High-RAM** runtime:
   ```
 - **`NameError: name 'pipe' is not defined`:** the session was reset. Re-run Steps 2–4.
 
+## Resources
+
+- [PAN 2 on Hugging Face](https://huggingface.co/IFM/PAN2)
+- [PAN 2 code on GitHub](https://github.com/ifm-ai/PAN2)
+- [PAN 2 tech blog](https://ifm.ai/blog/pan2/)
 
 ## Credits & license
 
